@@ -1,0 +1,32 @@
+lzc-sdk-version: "0.1"
+name: harness
+package: xyz.mxue.harness
+version: 0.0.1
+description: Harness Open Source 是一个端到端开发平台，具有源代码控制管理、CI/CD 管道、托管开发环境和 Artifact Registry。
+homepage: https://github.com/harness/harness
+author: Harness
+application:
+  subdomain: harness
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://harness.xyz.mxue.harness.lzcapp:3000/
+  public_path:
+    - /    
+  ingress:
+    - protocol: tcp
+      port: 3022
+      service: harness
+services:
+  harness:
+    image: registry.lazycat.cloud/mxuexxmy/harness/harness:cfa64884664168fe
+    environment:
+      - GITNESS_URL_GIT=http://harness.${LAZYCAT_BOX_DOMAIN}/git
+      - GITNESS_URL_API=http://harness.${LAZYCAT_BOX_DOMAIN}/api
+      - GITNESS_URL_BASE=http://harness.${LAZYCAT_BOX_DOMAIN}
+      - GITNESS_URL_UI=http://harness.${LAZYCAT_BOX_DOMAIN}
+    binds:
+      - /lzcapp/var/data:/data

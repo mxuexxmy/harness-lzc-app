@@ -1,0 +1,37 @@
+{
+  "name": "harness",
+  "package": "xyz.mxue.harness",
+  "description": "Harness Open Source 是一个端到端开发平台，具有源代码控制管理、CI/CD 管道、托管开发环境和 Artifact Registry。",
+  "homepage": "https://github.com/harness/harness",
+  "author": "harness",
+  "app_features": [],
+  "subdomain": "harness",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "harness_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "harness_22_22": {
+      "use": true,
+      "type": "port",
+      "protocol": "tcp"
+    }
+  },
+  "image_harness_harness": {
+    "originalImage": "harness/harness",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/harness/harness:cfa64884664168fe",
+    "timestamp": "2025-03-09T06:46:36.480Z"
+  },
+  "harness_volume_/var/run/docker.sock_action": "emptyDir",
+  "harness_volume_/var/run/docker.sock_location": "app_data",
+  "harness_volume_/data_action": "emptyDir",
+  "harness_volume_/data_location": "app_data"
+}

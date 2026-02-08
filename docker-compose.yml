@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  harness:
+    image: harness/harness
+    container_name: harness
+    ports:
+      - "3000:3000"
+      - "22:22"
+    environment:
+      - GITNESS_URL_GIT=http://localhost:3000/git
+      - GITNESS_URL_API=http://localhost:3000/api
+      - GITNESS_URL_BASE=http://localhost:3000
+      - GITNESS_URL_UI=http://localhost:3000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/harness:/data
+    restart: always
